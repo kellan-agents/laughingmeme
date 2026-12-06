@@ -30,6 +30,29 @@ jobs:
         mkdir -p _data
         cp blogmarks/_site/recent_links.json _data/recent_links.json
 
+    - name: Clone Rookery repository
+      run: |
+        if ! git clone --depth 1 https://github.com/kellan-agents/rookery.git rookery 2>/dev/null; then
+          echo "::warning::Could not clone kellan-agents/rookery - deploying without rookery posts"
+          mkdir -p rookery/_posts
+        fi
+
+    - name: Copy rookery posts into collection
+      run: |
+        mkdir -p _rookery
+        for f in rookery/_posts/*.markdown rookery/_posts/*.md; do
+          [ -e "$f" ] || continue
+          missing=""
+          for key in title date author layout; do
+            grep -q "^${key}:" "$f" || missing="$missing $key"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Skipping $(basename "$f") - missing:$missing"
+            continue
+          fi
+          cp "$f" "_rookery/$(basename "$f" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')"
+        done
+
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
       with:
