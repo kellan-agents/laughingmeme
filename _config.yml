@@ -60,6 +60,8 @@ exclude:
    - vendor
    - lib
    - bin
+   - blogmarks/
+   - rookery/
 #   - node_modules/
 #   - vendor/bundle/
 #   - vendor/cache/
