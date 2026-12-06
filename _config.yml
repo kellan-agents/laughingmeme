@@ -33,6 +33,8 @@ linkedin_username: kellanem
 header_nav:
   - title: Leadership notes
     url: https://kellanem.com/notes/
+  - title: Rookery
+    url: https://laughingmeme.org/rookery/
 
 # Build settings
 theme: minima
@@ -42,6 +44,15 @@ plugins:
   - jekyll-twitter-plugin
 
 paginate: 100
+
+collections:
+  rookery:
+    output: true
+    permalink: /rookery/:year/:title/
+
+feed:
+  collections:
+    - rookery
 
 # Exclude from processing.
 # The following items will not be processed, by default.
